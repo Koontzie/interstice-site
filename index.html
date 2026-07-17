@@ -1,496 +1,524 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interstice — Tyler X Koontz</title>
-<meta name="description" content="The workshop of Tyler X Koontz — building in the spaces between: code and craft, story and system, what AI can do and what it should.">
-<link rel="icon" href="assets/01f45784.png">
-<style>/* cyrillic-ext */
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/ef0a4816.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/20783b39.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/d646304c.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/0a5a2190.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/3f3052e5.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/9b48f359.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/13595a21.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/29245c3d.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/41d0896f.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/95c65efa.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/eb7fcd85.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fcaa6ef7.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/c2d7afe5.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/aab42578.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/6e48e982.woff2") format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/32d70e30.woff2") format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/b60e45a8.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/e87c79de.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/81350740.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/b8ca2f15.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/63e275c8.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/c3678daa.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/07e89953.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/d770fe14.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("assets/84e2a544.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
-
+<title>Interstice — Tyler Koontz</title>
+<meta name="description" content="Tyler Koontz builds in the spaces between — code and craft, story and system, what AI makes possible and what it makes right.">
 <style>
   :root {
-    --bench: #cdbb98; --ink: #261d13; --ink-2: #332b23; --pencil: #4a3a28; --pencil-dim: #8a7c68;
-    --paper: #faf5e9; --paper-2: #f6efe2; --paper-3: #f2e7d0; --sticky: #e8cf8a;
-    --ember: #b0682a; --rust: rgba(155,60,35,.75);
-    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-    --serif: "Newsreader", Georgia, serif;
-    --hand: "Caveat", cursive;
+    --ink: #0f0c0a;
+    --ink-2: #171210;
+    --ink-3: #211a16;
+    --paper: #ede3d6;
+    --paper-dim: #b8a993;
+    --paper-faint: #8a7c68;
+    --ember: #e59a4b;
+    --ember-hot: #f2b56d;
+    --ember-deep: #b0682a;
+    --seam: #ffd9a0;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { background: var(--bench); color: var(--ink-2); font-family: var(--serif); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--ember); color: var(--paper); }
-  a { color: var(--ember); }
-  a:hover { color: #8a4d1a; }
 
-  .bench { max-width: 920px; margin: 0 auto; position: relative; padding: 0 48px 90px 110px; }
-  .ruler { position: absolute; top: 0; bottom: 0; left: 0; width: 30px; border-right: 1px solid rgba(38,29,19,.35);
-    background: repeating-linear-gradient(to bottom, transparent, transparent 11px, rgba(38,29,19,.3) 11px, rgba(38,29,19,.3) 12px, transparent 12px, transparent 59px, rgba(38,29,19,.5) 59px, rgba(38,29,19,.5) 60px); }
+  html { scroll-behavior: smooth; }
 
-  .tabs { position: absolute; top: 16px; right: 26px; display: flex; gap: 10px; z-index: 3; }
-  .tabs a { text-decoration: none; background: rgba(255,252,240,.55); box-shadow: 0 1px 2px rgba(38,29,19,.15); padding: 5px 16px; font-family: var(--hand); font-size: 18px; color: #3a2d1e; }
-  .tabs a:nth-child(1) { transform: rotate(-2deg); }
-  .tabs a:nth-child(2) { transform: rotate(1.5deg); }
-  .tabs a:nth-child(3) { transform: rotate(-1deg); }
-  .tabs a.hi { background: rgba(232,207,138,.9); font-weight: 700; color: var(--ink); transform: rotate(2deg); }
-  .tabs a:hover { background: rgba(255,252,240,.9); }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--serif);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 
-  .hero { padding-top: 84px; text-align: center; position: relative; }
-  .hero img { width: clamp(160px, 34vw, 230px); opacity: .85; transform: rotate(-2.5deg); }
-  .hero h1 { font-family: var(--mono); font-size: clamp(26px, 6vw, 40px); font-weight: 600; letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; color: var(--ink); transform: rotate(-1.5deg); text-shadow: 1px 1px 0 rgba(38,29,19,.22); margin-top: 4px; }
-  .hero .sub { font-family: var(--hand); font-size: clamp(20px, 3.4vw, 24px); color: var(--pencil); margin-top: 10px; }
-  .stamp { position: absolute; top: 64px; right: 12px; transform: rotate(9deg); border: 2px double rgba(155,60,35,.55); color: var(--rust); padding: 7px 12px; font-family: var(--mono); font-size: 9px; letter-spacing: .24em; text-transform: uppercase; line-height: 1.7; text-align: left; }
+  ::selection { background: var(--ember-deep); color: var(--paper); }
 
-  .torn { position: relative; margin: 40px auto 0; max-width: 470px; background: var(--paper-2); padding: 18px 28px; transform: rotate(1.2deg); box-shadow: 0 2px 8px rgba(38,29,19,.25); }
-  .torn p { font-size: 15.5px; font-style: italic; color: var(--ink-2); text-align: center; }
-  .torn b { font-style: normal; font-weight: 700; }
-  .tape { position: absolute; width: 66px; height: 20px; background: rgba(255,252,240,.5); box-shadow: 0 1px 2px rgba(38,29,19,.12); }
-  .thesis { margin: 36px auto 0; max-width: 460px; transform: rotate(-.8deg); text-align: center; font-family: var(--hand); font-size: clamp(23px, 3.8vw, 27px); line-height: 1.5; color: #3a2d1e; }
-  .thesis .em { color: var(--ember); }
-  .thesis .u { border-bottom: 3px solid rgba(176,104,42,.6); }
+  /* ---------- grain ---------- */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    opacity: 0.05;
+    z-index: 50;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-  .shead { display: inline-block; font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); border: 2px solid var(--ink); padding: 8px 16px; background: rgba(255,252,240,.25); }
-  .shead-note { margin-left: 18px; font-family: var(--hand); font-size: 21px; color: var(--pencil); }
-  section { padding-top: 84px; }
+  /* ---------- hero ---------- */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 4rem 1.5rem 5rem;
+    isolation: isolate;
+  }
 
-  .row { display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; margin-top: 30px; }
-  .ruled { flex: 1 1 360px; background: var(--paper); padding: 24px 28px 26px; transform: rotate(-1deg); box-shadow: 0 3px 10px rgba(38,29,19,.28); background-image: repeating-linear-gradient(to bottom, transparent, transparent 31px, rgba(90,130,160,.28) 32px); position: relative; }
-  .ruled p, .sticky p { font-family: var(--hand); font-size: 23px; line-height: 32px; color: #3a2d1e; }
-  .ruled .circ { border: 2px solid rgba(176,104,42,.65); border-radius: 48% 52% 45% 55%/58% 44% 56% 42%; padding: 0 8px; }
-  .side { flex: none; width: 250px; display: grid; gap: 22px; margin-top: 14px; }
-  .sticky { background: var(--sticky); padding: 16px 18px; transform: rotate(2.4deg); box-shadow: 0 2px 6px rgba(38,29,19,.25); }
-  .sticky p { font-size: 20px; line-height: 1.4; }
-  .coffee { position: relative; transform: rotate(-3deg); }
-  .coffee i { position: absolute; top: -16px; right: 8px; width: 74px; height: 74px; border: 7px solid rgba(107,72,40,.16); border-radius: 50%; }
-  .coffee p { font-family: var(--hand); font-size: 19px; color: var(--pencil); }
+  /* the seam of light */
+  .seam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255, 217, 160, 0.55) 30%,
+      rgba(255, 217, 160, 0.9) 50%,
+      rgba(255, 217, 160, 0.55) 70%,
+      transparent 100%
+    );
+    z-index: -1;
+  }
+  .seam::before {
+    content: "";
+    position: absolute;
+    inset: 0 -60px;
+    background: radial-gradient(
+      ellipse 120px 55% at center,
+      rgba(229, 154, 75, 0.16),
+      transparent 70%
+    );
+  }
+  .seam::after {
+    content: "";
+    position: absolute;
+    inset: 0 -6px;
+    background: radial-gradient(
+      ellipse 12px 42% at center,
+      rgba(255, 226, 178, 0.28),
+      transparent 75%
+    );
+    filter: blur(3px);
+  }
 
-  .cards { display: flex; flex-wrap: wrap; gap: 34px 28px; margin-top: 36px; }
-  .pcard { flex: 1 1 330px; max-width: 420px; background: var(--paper); padding: 20px 22px 22px; box-shadow: 0 3px 10px rgba(38,29,19,.28); background-image: linear-gradient(rgba(90,130,160,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(90,130,160,.16) 1px, transparent 1px); background-size: 22px 22px; position: relative; }
-  .pcard:nth-child(1) { transform: rotate(-1.6deg); }
-  .pcard:nth-child(2) { transform: rotate(1.3deg); margin-top: 26px; }
-  .pcard:nth-child(3) { transform: rotate(1.8deg); margin-top: -6px; }
-  .pcard:nth-child(4) { transform: rotate(-1.1deg); margin-top: 20px; }
-  .pcard .inner { display: flex; gap: 18px; align-items: flex-start; }
-  .doodle { flex: none; width: 64px; padding-top: 6px; }
-  .doodle .cap { margin-top: 8px; text-align: center; font-family: var(--hand); font-size: 15px; color: var(--pencil); }
-  .pname { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .pname .nm { font-family: var(--mono); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); font-size: 16px; }
-  .pname .st { font-family: var(--hand); font-size: 18px; color: var(--pencil); }
-  .pname .st.run { font-size: 19px; font-weight: 700; color: var(--ember); border: 2.5px solid rgba(176,104,42,.7); border-radius: 46% 54% 48% 52%/60% 42% 58% 40%; padding: 1px 10px; transform: rotate(-3deg); }
-  .pname .st.dim { color: var(--pencil-dim); }
-  .pcard .desc { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
-  .pcard .note { margin-top: 8px; font-family: var(--hand); font-size: 17px; color: var(--pencil); }
+  #motes {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
 
-  .roots-row { display: flex; flex-wrap: wrap; gap: 34px; align-items: flex-start; margin-top: 36px; }
-  .ticket { flex: none; width: 330px; max-width: 100%; background: var(--paper-3); transform: rotate(-2deg); box-shadow: 0 3px 10px rgba(38,29,19,.28); display: flex; }
-  .ticket .side-band { flex: none; width: 44px; border-right: 2px dashed rgba(38,29,19,.4); display: flex; align-items: center; justify-content: center; }
-  .ticket .side-band span { font-family: var(--mono); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: #9b3c23; writing-mode: vertical-rl; transform: rotate(180deg); }
-  .ticket .body { padding: 18px 20px 20px; }
-  .ticket h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; color: var(--ink); }
-  .ticket .desc { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
-  .ticket .go { margin-top: 10px; font-family: var(--hand); font-size: 18px; }
-  .ticket .go a { text-decoration: none; }
-  .hobbies { flex: 1 1 300px; transform: rotate(.8deg); padding-top: 8px; font-family: var(--hand); font-size: 24px; line-height: 1.5; color: #3a2d1e; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+    margin-bottom: 2.2rem;
+  }
 
-  .foot { padding-top: 80px; text-align: center; }
-  .bizcard { display: inline-block; background: var(--paper); padding: 26px 44px 28px; transform: rotate(-.8deg); box-shadow: 0 3px 12px rgba(38,29,19,.3); position: relative; }
-  .bizcard img { width: 52px; opacity: .85; }
-  .bizcard .links { margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; }
-  .bizcard .links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(38,29,19,.3); padding-bottom: 2px; }
-  .bizcard .links a:hover { color: var(--ember); border-color: var(--ember); }
-  .bizcard .sig { margin-top: 10px; font-family: var(--hand); font-size: 18px; color: var(--pencil); }
+  .wordmark {
+    font-size: clamp(3.2rem, 11vw, 7.5rem);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+    color: var(--paper);
+    text-shadow: 0 0 60px rgba(229, 154, 75, 0.25);
+  }
+  .wordmark .lit {
+    color: var(--ember-hot);
+    text-shadow: 0 0 40px rgba(242, 181, 109, 0.5);
+  }
 
-  @media (max-width: 720px) {
-    .bench { padding: 0 20px 70px; }
-    .ruler { display: none; }
-    .tabs { position: static; justify-content: center; flex-wrap: wrap; padding-top: 18px; }
-    .hero { padding-top: 44px; }
-    .stamp { position: static; display: inline-block; margin-top: 22px; transform: rotate(-2deg); }
-    .side { width: 100%; }
-    .pcard:nth-child(n) { margin-top: 0; }
-    section { padding-top: 64px; }
+  .definition {
+    margin-top: 1.6rem;
+    font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+    color: var(--paper-dim);
+    font-style: italic;
+    max-width: 44em;
+  }
+  .definition b { color: var(--paper); font-weight: 600; font-style: normal; }
+
+  .thesis {
+    margin-top: 3rem;
+    font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+    line-height: 1.55;
+    max-width: 26em;
+    color: var(--paper);
+  }
+  .thesis em { color: var(--ember); font-style: italic; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+    text-decoration: none;
+  }
+  .scroll-hint:hover { color: var(--ember); }
+
+  /* ---------- shared section chrome ---------- */
+  section { position: relative; }
+
+  .wrap {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+  }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 2.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .kicker::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right, rgba(229,154,75,0.4), transparent);
+  }
+
+  /* ---------- manifesto ---------- */
+  .manifesto { background: var(--ink); }
+
+  .manifesto p {
+    font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+    color: var(--paper-dim);
+    margin-bottom: 1.7rem;
+  }
+  .manifesto p strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+  .manifesto p .glow { color: var(--ember); font-style: italic; }
+
+  .credo {
+    margin: 3.2rem 0;
+    padding-left: 1.6rem;
+    border-left: 1px solid rgba(229, 154, 75, 0.5);
+    display: grid;
+    gap: 1.1rem;
+  }
+  .credo p {
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+    color: var(--paper);
+    margin: 0;
+  }
+  .credo p span {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ember-deep);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ---------- bench ---------- */
+  .bench { background: var(--ink-2); }
+  .bench .wrap { max-width: 52rem; }
+
+  .bench-intro {
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: var(--paper-dim);
+    max-width: 36em;
+    margin-bottom: 3rem;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1px;
+    background: rgba(237, 227, 214, 0.09);
+    border: 1px solid rgba(237, 227, 214, 0.09);
+  }
+
+  .project {
+    background: var(--ink-2);
+    padding: 1.8rem 1.6rem 2rem;
+    transition: background 0.35s ease;
+    position: relative;
+  }
+  .project:hover { background: var(--ink-3); }
+  .project:hover .p-name { color: var(--ember-hot); }
+
+  .p-status {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--paper-faint);
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    margin-bottom: 1.1rem;
+  }
+  .p-status i {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--paper-faint);
+    flex: none;
+  }
+  .p-status.live { color: var(--ember); }
+  .p-status.live i {
+    background: var(--ember);
+    box-shadow: 0 0 8px rgba(229, 154, 75, 0.8);
+  }
+  .p-status.build { color: var(--ember-deep); }
+  .p-status.build i { background: var(--ember-deep); }
+
+  .p-name {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--paper);
+    margin-bottom: 0.55rem;
+    transition: color 0.35s ease;
+  }
+
+  .project p {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--paper-dim);
+  }
+
+  /* ---------- roots ---------- */
+  .roots { background: var(--ink); }
+  .roots p {
+    font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+    color: var(--paper-dim);
+    margin-bottom: 1.7rem;
+  }
+  .roots p strong { color: var(--paper); font-weight: 600; }
+  .roots a { color: var(--ember); text-decoration: none; border-bottom: 1px solid rgba(229,154,75,0.4); }
+  .roots a:hover { color: var(--ember-hot); border-color: var(--ember-hot); }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: var(--ink-2);
+    border-top: 1px solid rgba(237, 227, 214, 0.08);
+  }
+  .foot-wrap {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 3.5rem;
+    text-align: center;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem 2.4rem;
+    margin-bottom: 2.8rem;
+  }
+  .foot-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    text-decoration: none;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .foot-links a:hover { color: var(--ember-hot); border-color: var(--ember-deep); }
+
+  .colophon {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--paper-faint);
+  }
+  .colophon .spark { color: var(--ember-deep); }
+
+  /* ---------- reveal on scroll (only when JS is present) ---------- */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  html.js .reveal.on { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.js .reveal { opacity: 1; transform: none; transition: none; }
+    #motes { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="bench">
-  <div class="ruler" aria-hidden="true"></div>
-  <nav class="tabs">
-    <a href="#belief">belief</a>
-    <a href="#bench">bench</a>
-    <a href="#roots">roots</a>
-    <a class="hi" href="mailto:tyler.koontz@intersticecreative.com">say hi!</a>
-  </nav>
 
-  <header class="hero">
-    <img src="assets/01f45784.png" alt="Interstice — geometric mark, stamped on the bench">
-    <h1>Interstice</h1>
-    <p class="sub">— the workshop of Tyler X Koontz —</p>
-    <div class="stamp">Local-first<br>Human in the loop</div>
-    <div class="torn" data-drop="">
-      <span class="tape" style="top:-10px;left:36px;transform:rotate(-38deg)"></span>
-      <span class="tape" style="top:-10px;right:36px;transform:rotate(38deg)"></span>
-      <p><b>in·ter·stice</b> <i>n.</i> the space between things; a narrow opening — where the light gets in.</p>
-    </div>
-    <p class="thesis" data-drop="">I build in the gaps — between <span class="em">code &amp; craft</span>, <span class="em">story &amp; system</span>, between what AI <i>can</i> do and what it <span class="u">should</span>.</p>
-  </header>
+<header class="hero">
+  <div class="seam" aria-hidden="true"></div>
+  <canvas id="motes" aria-hidden="true"></canvas>
 
-  <section id="belief">
-    <span class="shead" data-drop="" style="transform:rotate(-1.2deg)">Shop rules</span>
-    <div class="row">
-      <div class="ruled" data-drop="">
-        <span class="tape" style="top:-11px;left:44%;width:72px;height:22px;transform:rotate(2deg);background:rgba(255,252,240,.55)"></span>
-        <p><b>1.</b> tools belong to hands, not subscriptions — run it local, on hardware you can touch<br>
-        <b>2.</b> if a machine learns from people, the people get a say <i>and a share</i><br>
-        <b>3.</b> a person stays in the loop. <span style="color:var(--ember)">always.</span><br>
-        <b>4.</b> it isn’t done until it <span class="circ">feels</span> like something</p>
-      </div>
-      <div class="side">
-        <div class="sticky" data-drop="">
-          <p>stagecraft taught me: the show is a <b>system</b> — light, sound, timing, people holding hands in the dark. code = same discipline, different curtain.</p>
-        </div>
-        <div class="coffee" data-drop="">
-          <i aria-hidden="true"></i>
-          <p>(coffee happened here.<br>it usually does.)</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <p class="eyebrow">Tyler Koontz</p>
+  <h1 class="wordmark">Inter<span class="lit">stice</span></h1>
+  <p class="definition"><b>in·ter·stice</b> &nbsp;<i>n.</i>&nbsp; the space between things; a narrow opening — where the light gets in.</p>
+  <p class="thesis">I build in the spaces between — <em>code and craft</em>, <em>story and system</em>, what AI makes possible and what it makes <em>right</em>.</p>
 
-  <section id="bench">
-    <span class="shead" data-drop="" style="transform:rotate(1deg)">On the bench</span><span class="shead-note">perpetually in progress, on purpose ↓</span>
-    <div class="cards">
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;left:30px;width:64px;transform:rotate(-30deg);background:rgba(255,252,240,.6)"></span>
-        <div class="inner">
-          <div class="doodle">
-            <div style="width:44px;height:66px;border:2.5px solid var(--ink);border-radius:3px;margin:0 auto;padding:6px 5px;display:grid;gap:4px;align-content:start"><span style="height:7px;border:1.5px solid var(--ink)"></span><span style="height:7px;border:1.5px solid var(--ink)"></span><span style="height:7px;border:1.5px solid var(--ink);position:relative"><i style="position:absolute;right:2px;top:1.5px;width:3px;height:3px;border-radius:50%;background:var(--ember)"></i></span></div>
-            <p class="cap">the box it lives in</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm">Gideon</span><span class="st run">running!</span></p>
-            <p class="desc">A self-hosted AI companion and the infrastructure beneath it — local models, memory, voice, and automation on hardware in my own house.</p>
-            <p class="note">talks back now. still working on “listens.”</p>
-          </div>
-        </div>
-      </div>
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;right:30px;width:64px;transform:rotate(30deg);background:rgba(255,252,240,.6)"></span>
-        <div class="inner">
-          <div class="doodle">
-            <div style="width:56px;height:40px;margin:0 auto;padding-top:4px"><div style="width:56px;height:14px;border:2.5px solid var(--ink);border-radius:3px;padding:2px"><span style="display:block;width:60%;height:100%;background:var(--ember)"></span></div><div style="margin-top:7px;display:flex;justify-content:center"><span style="width:15px;height:15px;border:2.5px solid var(--ink);transform:rotate(45deg)"></span></div></div>
-            <p class="cap">xp bar + a d20</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm">DreamForge</span><span class="st">mid-build</span></p>
-            <p class="desc">A life-RPG — real goals become quests, habits earn XP, and motivation turns into a game you actually want to play.</p>
-            <p class="note">made my morning routine a quest line.</p>
-          </div>
-        </div>
-      </div>
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;left:44%;width:70px;transform:rotate(3deg);background:rgba(255,252,240,.6)"></span>
-        <div class="inner">
-          <div class="doodle">
-            <div style="display:flex;align-items:center;gap:3px;height:34px;justify-content:center;padding-top:4px"><span style="width:3px;height:10px;background:var(--ink)"></span><span style="width:3px;height:20px;background:var(--ink)"></span><span style="width:3px;height:30px;background:var(--ember)"></span><span style="width:3px;height:16px;background:var(--ink)"></span><span style="width:3px;height:26px;background:var(--ink)"></span><span style="width:3px;height:12px;background:var(--ink)"></span><span style="width:3px;height:22px;background:var(--ink)"></span></div>
-            <p class="cap">prose, out loud</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm">ProseCast</span><span class="st">mid-build</span></p>
-            <p class="desc">Turning written stories into narrated audio — prose that reads itself aloud, with a voice worth listening to.</p>
-            <p class="note">needs a better mic. ship it anyway?</p>
-          </div>
-        </div>
-      </div>
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;left:30px;width:64px;transform:rotate(-28deg);background:rgba(255,252,240,.6)"></span>
-        <div class="inner">
-          <div class="doodle">
-            <div style="width:34px;height:34px;border:2.5px solid var(--ink);margin:0 auto;position:relative"><i style="position:absolute;top:5px;left:5px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--ember)"></i><i style="position:absolute;left:-8px;top:6px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;left:-8px;top:15px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;left:-8px;top:24px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;right:-8px;top:6px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;right:-8px;top:15px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;right:-8px;top:24px;width:6px;height:2.5px;background:var(--ink)"></i></div>
-            <p class="cap">the chip dream</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm" style="font-size:14px;letter-spacing:.06em">LocalForge / QForge</span><span class="st dim">simmering…</span></p>
-            <p class="desc">AI-assisted electronics design — an agent that speaks KiCad, for building real hardware with fewer walls in the way.</p>
-            <p class="note">someday: draw a circuit by describing it.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <a class="scroll-hint" href="#manifesto">Step through</a>
+</header>
 
-  <section id="roots">
-    <div class="roots-row">
-      <div class="ticket" data-drop="">
-        <div class="side-band"><span>Admit one</span></div>
-        <div class="body">
-          <h3>The stage years</h3>
-          <p class="desc">Design, AV, visual arts — the first workshop. The eye it trained never clocked out.</p>
-          <p class="go"><a href="https://tylerxkoontz.com" target="_blank" rel="noopener">stubs &amp; snapshots → tylerxkoontz.com</a></p>
-        </div>
-      </div>
-      <div class="hobbies" data-drop="">I collect hobbies the way other people collect mugs — every one is another doorway, another gap worth standing in. <span style="color:var(--ember)">if any of this resonates, the door’s open.</span></div>
-    </div>
-  </section>
+<section class="manifesto" id="manifesto">
+  <div class="wrap">
+    <p class="kicker reveal">A working belief</p>
 
-  <footer class="foot">
-    <div class="bizcard" data-drop="">
-      <span class="tape" style="top:-11px;left:50%;width:76px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,252,240,.55)"></span>
-      <img src="assets/01f45784.png" alt="">
-      <p class="links"><a href="mailto:tyler.koontz@intersticecreative.com">Email</a> &nbsp;·&nbsp; <a href="https://github.com/Koontzie" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://tylerxkoontz.com" target="_blank" rel="noopener">Art portfolio</a></p>
-      <p class="sig">built in the gaps · 2026</p>
+    <p class="reveal">I started in the arts and never really left — I just kept changing mediums. Stagecraft taught me that the show is a <strong>system</strong>: light, sound, timing, and people, all holding hands in the dark. Code turned out to be the same discipline with a different curtain.</p>
+
+    <p class="reveal">These days my studio is a workshop of half-glowing things: a home server humming with models I run myself, story engines, circuit boards, tools that don't exist yet being coaxed into existing. I'm a builder in the oldest sense — <strong>making the thing that makes the thing</strong> — and an artist in the stubborn sense: it isn't done until it <span class="glow">feels</span> like something.</p>
+
+    <p class="reveal">And because I work with AI every day, I hold it to a standard I'd want held to me:</p>
+
+    <div class="credo reveal">
+      <p><span>Access</span>These tools should belong to hands, not just subscriptions. I run mine local-first, on hardware I can touch.</p>
+      <p><span>Consent &amp; compensation</span>When machines learn from human work, the humans deserve a say — and a share.</p>
+      <p><span>The loop</span>A person stays in it. Always. AI is an instrument, and instruments don't play themselves.</p>
     </div>
-  </footer>
-</div>
+
+    <p class="reveal">The interesting problems don't live inside disciplines. They live in the gaps between them — and the gaps are where I've made my home.</p>
+  </div>
+</section>
+
+<section class="bench">
+  <div class="wrap">
+    <p class="kicker reveal">On the bench</p>
+    <p class="bench-intro reveal">A perpetual work-in-progress, by design. What's currently warm:</p>
+
+    <div class="projects">
+      <article class="project reveal">
+        <p class="p-status live"><i></i>Running</p>
+        <h3 class="p-name">Gideon</h3>
+        <p>A self-hosted AI companion and the infrastructure beneath it — local models, memory, voice, and automation on hardware in my own house.</p>
+      </article>
+
+      <article class="project reveal">
+        <p class="p-status build"><i></i>Mid-build</p>
+        <h3 class="p-name">DreamForge</h3>
+        <p>A collaborative story-and-worldbuilding engine — human imagination steering, AI holding the lantern.</p>
+      </article>
+
+      <article class="project reveal">
+        <p class="p-status build"><i></i>Mid-build</p>
+        <h3 class="p-name">ProseCast</h3>
+        <p>Turning written stories into narrated audio — prose that reads itself aloud, with a voice worth listening to.</p>
+      </article>
+
+      <article class="project reveal">
+        <p class="p-status"><i></i>Simmering</p>
+        <h3 class="p-name">LocalForge&nbsp;/&nbsp;QForge</h3>
+        <p>AI-assisted electronics design — an agent that speaks KiCad, for building real hardware with fewer walls in the way.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="roots">
+  <div class="wrap">
+    <p class="kicker reveal">Roots &amp; branches</p>
+    <p class="reveal">Before the terminal there was the <strong>stage</strong> — design, AV, the visual arts. That work lives on at <a href="https://tylerxkoontz.com" target="_blank" rel="noopener">tylerxkoontz.com</a>, and the eye it trained never clocked out.</p>
+    <p class="reveal">Off the bench, I collect new hobbies the way other people collect mugs — each one another doorway, another gap worth standing in. If any of this resonates, the door's open.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <nav class="foot-links reveal">
+      <a href="https://tylerxkoontz.com" target="_blank" rel="noopener">Art&nbsp;Portfolio</a>
+      <a href="#">GitHub</a>
+      <a href="mailto:hello@example.com">Email</a>
+    </nav>
+    <p class="colophon reveal">Built in the gaps <span class="spark">&#10022;</span> Interstice, 2026</p>
+  </div>
+</footer>
 
 <script>
 (function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  var els = document.querySelectorAll("[data-drop]");
-  var io = new IntersectionObserver(function (ents) {
-    ents.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var el = en.target;
-      el.style.transition = "opacity .65s ease, transform .65s cubic-bezier(.2,.8,.3,1.15)";
-      el.style.opacity = "1";
-      el.style.transform = el.dataset.t;
-      io.unobserve(el);
-    });
-  }, { threshold: 0.12 });
-  els.forEach(function (el) {
-    var t = getComputedStyle(el).transform;
-    el.dataset.t = t === "none" ? "" : t;
-    el.style.opacity = "0";
-    el.style.transform = (el.dataset.t ? el.dataset.t + " " : "") + "translateY(20px) rotate(1.5deg)";
-    io.observe(el);
-  });
+  document.documentElement.classList.add("js");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* reveal on scroll */
+  var els = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("on"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* drifting motes near the seam */
+  if (reduced) return;
+  var canvas = document.getElementById("motes");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var W, H, motes = [];
+
+  function size() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  size();
+  window.addEventListener("resize", size);
+
+  var COUNT = 42;
+  for (var i = 0; i < COUNT; i++) {
+    motes.push(spawn(true));
+  }
+  function spawn(anywhere) {
+    // cluster horizontally around the center seam
+    var spread = 0.16 + Math.random() * 0.22;
+    var side = Math.random() < 0.5 ? -1 : 1;
+    return {
+      x: 0.5 + side * Math.pow(Math.random(), 1.6) * spread,
+      y: anywhere ? Math.random() : 1.05,
+      r: 0.6 + Math.random() * 1.6,
+      vy: 0.00025 + Math.random() * 0.00075,
+      vx: (Math.random() - 0.5) * 0.00012,
+      a: 0.12 + Math.random() * 0.4,
+      tw: Math.random() * Math.PI * 2,
+      tws: 0.004 + Math.random() * 0.012
+    };
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < motes.length; i++) {
+      var m = motes[i];
+      m.y -= m.vy;
+      m.x += m.vx;
+      m.tw += m.tws;
+      if (m.y < -0.05) motes[i] = m = spawn(false);
+      var flicker = 0.6 + 0.4 * Math.sin(m.tw);
+      ctx.beginPath();
+      ctx.arc(m.x * W, m.y * H, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(242, 181, 109," + (m.a * flicker) + ")";
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
 })();
 </script>
 
-
-</body></html>
+</body>
+</html>
