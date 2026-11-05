@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interstice — Tyler X Koontz</title>
-<meta name="description" content="The workshop of Tyler X Koontz — building in the spaces between: code and craft, story and system, what AI can do and what it should.">
+<title>Interstice Creative | The workshop of Tyler X Koontz</title>
+<meta name="description" content="The workshop of Tyler X Koontz: projection mapping, expressive AI characters, companion robots, games and local-first tools. Try BeamForge and explore work in progress.">
 <link rel="icon" href="assets/01f45784.png">
 <style>/* cyrillic-ext */
 @font-face {
@@ -342,6 +342,40 @@
     .pcard:nth-child(n) { margin-top: 0; }
     section { padding-top: 64px; }
   }
+
+  /* November 2026 project refresh. Existing workshop palette and assets retained. */
+  .bench-intro { max-width: 620px; margin-top: 22px; color: var(--ink-2); font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 28px; }
+  .pcard { max-width: none; min-width: 0; }
+  .pcard:nth-child(n) { margin-top: 0; }
+  .pcard:nth-child(4n+1) { transform: rotate(-1.3deg); }
+  .pcard:nth-child(4n+2) { transform: rotate(1deg); }
+  .pcard:nth-child(4n+3) { transform: rotate(.8deg); }
+  .pcard:nth-child(4n+4) { transform: rotate(-.8deg); }
+  .pcard h3 { margin: 0; }
+  .pcard .pname .nm { font-size: 14px; letter-spacing: .055em; }
+  .pcard .pname .st { font-weight: 400; }
+  .pcard .pname .run { font-weight: 700; }
+  .doodle svg { display: block; width: 64px; height: 64px; color: var(--ink); }
+  .project-copy { min-width: 0; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+  .project-links a { font-family: var(--mono); font-size: 11px; font-weight: 600; text-underline-offset: 4px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--ember); outline-offset: 5px; }
+  .shelf { margin-top: 42px; padding: 16px 20px; border-top: 1px dashed var(--pencil); border-bottom: 1px dashed var(--pencil); }
+  .shelf summary { cursor: pointer; font-family: var(--hand); font-size: 23px; color: var(--ink); }
+  .shelf dl { display: grid; gap: 18px; margin-top: 20px; }
+  .shelf dt { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+  .shelf dd { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+  @media(max-width:720px) {
+    .tipjar .ring { right: 0; }
+    .cards { grid-template-columns: minmax(0,1fr); }
+    .shead-note { display: block; margin: 16px 0 0; }
+    .pcard { padding: 20px 18px; }
+    .pcard .inner { gap: 14px; }
+    .pcard .pname .nm { font-size: 14px; overflow-wrap: anywhere; }
+    .doodle { width: 52px; }
+    .doodle svg { width: 52px; height: 52px; }
+  }
 </style>
 </head>
 <body>
@@ -355,16 +389,16 @@
   </nav>
 
   <header class="hero">
-    <img src="assets/01f45784.png" alt="Interstice — geometric mark, stamped on the bench">
+    <img src="assets/01f45784.png" alt="Interstice, geometric mark, stamped on the bench">
     <h1>Interstice</h1>
-    <p class="sub">— the workshop of Tyler X Koontz —</p>
+    <p class="sub">the workshop of Tyler X Koontz</p>
     <div class="stamp">Local-first<br>Human in the loop</div>
     <div class="torn" data-drop="">
       <span class="tape" style="top:-10px;left:36px;transform:rotate(-38deg)"></span>
       <span class="tape" style="top:-10px;right:36px;transform:rotate(38deg)"></span>
-      <p><b>in·ter·stice</b> <i>n.</i> the space between things; a narrow opening — where the light gets in.</p>
+      <p><b>in·ter·stice</b> <i>n.</i> the space between things; a narrow opening, where the light gets in.</p>
     </div>
-    <p class="thesis" data-drop="">I build in the gaps — between <span class="em">code &amp; craft</span>, <span class="em">story &amp; system</span>, between what AI <i>can</i> do and what it <span class="u">should</span>.</p>
+    <p class="thesis" data-drop="">I build in the gaps, between <span class="em">code &amp; craft</span>, <span class="em">story &amp; system</span>, between what AI <i>can</i> do and what it <span class="u">should</span>.</p>
   </header>
 
   <section id="belief">
@@ -372,14 +406,14 @@
     <div class="row">
       <div class="ruled" data-drop="">
         <span class="tape" style="top:-11px;left:44%;width:72px;height:22px;transform:rotate(2deg);background:rgba(255,252,240,.55)"></span>
-        <p><b>1.</b> tools belong to hands, not subscriptions — run it local, on hardware you can touch<br>
+        <p><b>1.</b> tools belong to hands, not subscriptions, run it local, on hardware you can touch<br>
         <b>2.</b> if a machine learns from people, the people get a say <i>and a share</i><br>
         <b>3.</b> a person stays in the loop. <span style="color:var(--ember)">always.</span><br>
         <b>4.</b> it isn’t done until it <span class="circ">feels</span> like something</p>
       </div>
       <div class="side">
         <div class="sticky" data-drop="">
-          <p>stagecraft taught me: the show is a <b>system</b> — light, sound, timing, people holding hands in the dark. code = same discipline, different curtain.</p>
+          <p>stagecraft taught me: the show is a <b>system</b>, light, sound, timing, people holding hands in the dark. code = same discipline, different curtain.</p>
         </div>
         <div class="coffee" data-drop="">
           <i aria-hidden="true"></i>
@@ -389,66 +423,115 @@
     </div>
   </section>
 
-  <section id="bench">
-    <span class="shead" data-drop="" style="transform:rotate(1deg)">On the bench</span><span class="shead-note">perpetually in progress, on purpose ↓</span>
+  <section id="bench" aria-labelledby="bench-title">
+    <h2 class="shead" id="bench-title" data-drop="" style="transform:rotate(1deg)">On the bench</h2><span class="shead-note">field notes · November 2026 ↓</span>
+    <p class="bench-intro">One public tool to try, and a few things still taking shape. These are working experiments, each at its own stage.</p>
     <div class="cards">
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;left:30px;width:64px;transform:rotate(-30deg);background:rgba(255,252,240,.6)"></span>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
         <div class="inner">
-          <div class="doodle">
-            <div style="width:44px;height:66px;border:2.5px solid var(--ink);border-radius:3px;margin:0 auto;padding:6px 5px;display:grid;gap:4px;align-content:start"><span style="height:7px;border:1.5px solid var(--ink)"></span><span style="height:7px;border:1.5px solid var(--ink)"></span><span style="height:7px;border:1.5px solid var(--ink);position:relative"><i style="position:absolute;right:2px;top:1.5px;width:3px;height:3px;border-radius:50%;background:var(--ember)"></i></span></div>
-            <p class="cap">the box it lives in</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm">Gideon</span><span class="st run">running!</span></p>
-            <p class="desc">A self-hosted AI companion and the infrastructure beneath it — local models, memory, voice, and automation on hardware in my own house.</p>
-            <p class="note">talks back now. still working on “listens.”</p>
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h20v22H10z M30 23l25-12v40L30 39 M15 46h10"/><circle cx="21" cy="31" r="5"/></svg><p class="cap">light on a surface</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">BeamForge</span><span class="st run">public alpha</span></h3>
+            <p class="desc">Projection mapping in your browser. Shape video and generative visuals, play with live effects and MIDI, and send one canvas across output windows.</p>
+            <p class="note">open it, try an idea, see it on a surface.</p>
+            <div class="project-links"><a href="https://beamforge.intersticecreative.com/" target="_blank" rel="noopener">Try BeamForge <span aria-hidden="true">↗</span></a><a href="https://github.com/Koontzie/beamforge-public" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
-      </div>
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;right:30px;width:64px;transform:rotate(30deg);background:rgba(255,252,240,.6)"></span>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
         <div class="inner">
-          <div class="doodle">
-            <div style="width:56px;height:40px;margin:0 auto;padding-top:4px"><div style="width:56px;height:14px;border:2.5px solid var(--ink);border-radius:3px;padding:2px"><span style="display:block;width:60%;height:100%;background:var(--ember)"></span></div><div style="margin-top:7px;display:flex;justify-content:center"><span style="width:15px;height:15px;border:2.5px solid var(--ink);transform:rotate(45deg)"></span></div></div>
-            <p class="cap">xp bar + a d20</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm">DreamForge</span><span class="st">mid-build</span></p>
-            <p class="desc">A life-RPG — real goals become quests, habits earn XP, and motivation turns into a game you actually want to play.</p>
-            <p class="note">made my morning routine a quest line.</p>
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="50" height="36" rx="9"/><path d="M18 27h5m18 0h5M23 38q9 7 18 0M24 49v6h16"/></svg><p class="cap">a character, present</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">Ersta AI</span><span class="st ">local prototype</span></h3>
+            <p class="desc">A character workshop for voice, expression, personality and memory. The current desktop companion is LOMI, a little CRT face in an evening workshop.</p>
+            <p class="note">finding the small gestures that make a character feel alive.</p>
+
           </div>
         </div>
-      </div>
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;left:44%;width:70px;transform:rotate(3deg);background:rgba(255,252,240,.6)"></span>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
         <div class="inner">
-          <div class="doodle">
-            <div style="display:flex;align-items:center;gap:3px;height:34px;justify-content:center;padding-top:4px"><span style="width:3px;height:10px;background:var(--ink)"></span><span style="width:3px;height:20px;background:var(--ink)"></span><span style="width:3px;height:30px;background:var(--ember)"></span><span style="width:3px;height:16px;background:var(--ink)"></span><span style="width:3px;height:26px;background:var(--ink)"></span><span style="width:3px;height:12px;background:var(--ink)"></span><span style="width:3px;height:22px;background:var(--ink)"></span></div>
-            <p class="cap">prose, out loud</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm">ProseCast</span><span class="st">mid-build</span></p>
-            <p class="desc">Turning written stories into narrated audio — prose that reads itself aloud, with a voice worth listening to.</p>
-            <p class="note">needs a better mic. ship it anyway?</p>
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="7" width="38" height="29" rx="5"/><path d="M23 21h3m12 0h3M24 29h16M22 37v14h20V37M14 41l-7 9m43-9 7 9M26 52v6m12-6v6"/></svg><p class="cap">a face with a voice</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">LOMI Robot</span><span class="st ">hardware prototype</span></h3>
+            <p class="desc">The physical companion: a touchscreen face, expressive idles, tap-to-talk conversation and a voice of its own. Printed joints and body mechanics are taking shape one small test at a time.</p>
+            <p class="note">the conversation works. the rest of the body is catching up.</p>
+
           </div>
         </div>
-      </div>
-      <div class="pcard" data-drop="">
-        <span class="tape" style="top:-11px;left:30px;width:64px;transform:rotate(-28deg);background:rgba(255,252,240,.6)"></span>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
         <div class="inner">
-          <div class="doodle">
-            <div style="width:34px;height:34px;border:2.5px solid var(--ink);margin:0 auto;position:relative"><i style="position:absolute;top:5px;left:5px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--ember)"></i><i style="position:absolute;left:-8px;top:6px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;left:-8px;top:15px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;left:-8px;top:24px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;right:-8px;top:6px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;right:-8px;top:15px;width:6px;height:2.5px;background:var(--ink)"></i><i style="position:absolute;right:-8px;top:24px;width:6px;height:2.5px;background:var(--ink)"></i></div>
-            <p class="cap">the chip dream</p>
-          </div>
-          <div>
-            <p class="pname"><span class="nm" style="font-size:14px;letter-spacing:.06em">LocalForge / QForge</span><span class="st dim">simmering…</span></p>
-            <p class="desc">AI-assisted electronics design — an agent that speaks KiCad, for building real hardware with fewer walls in the way.</p>
-            <p class="note">someday: draw a circuit by describing it.</p>
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M33 5l4 18 17 8-17 7-5 21-6-21-17-7 17-8z"/><path d="M48 9v10m-5-5h10"/></svg><p class="cap">a place to return</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">DreamForge</span><span class="st ">personal alpha</span></h3>
+            <p class="desc">A life-RPG built around small quests, reflection and gentler returns. Memory Vault keeps captured notes; Save Points leave a stopping point and a next small action for later.</p>
+            <p class="note">leave yourself a thread to pick up tomorrow.</p>
+
           </div>
         </div>
-      </div>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
+        <div class="inner">
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h44v52H10z M16 12h32v40H16z"/><circle cx="32" cy="27" r="7"/><path d="M21 46q1-12 11-12t11 12"/></svg><p class="cap">step into the frame</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">The Animator’s Portrait</span><span class="st ">invited demo</span></h3>
+            <p class="desc">An interactive portrait experiment: a guest gives consent, sits for a camera capture, and receives a stylized portrait. A working demo explores the first part of a larger installation idea.</p>
+            <p class="note">a sitting, a smile, a little transformation.</p>
+
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
+        <div class="inner">
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 33h9l5-16 9 32 9-37 7 25h15M12 53h40"/></svg><p class="cap">movement into data</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">RepForge</span><span class="st ">app + tracker prototype</span></h3>
+            <p class="desc">A local-first iPhone training prototype with boxing cues, Bluetooth wrist-tracker capture and strength workout logging. Automatic rep counting is still experimental.</p>
+            <p class="note">build the sensor. listen to the movement. test the assumption.</p>
+
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
+        <div class="inner">
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 57V9h40v48M20 57V16l25-4v45M35 35h2M6 57h52"/></svg><p class="cap">a strange way home</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">Endless Öhme</span><span class="st ">playable prototype</span></h3>
+            <p class="desc">A pixel-art RPG growing through small playable scenes: strange encounters, optional discoveries and turn-based battles. The current opening experiments with when a player notices a story.</p>
+            <p class="note">let the quiet discovery have its moment.</p>
+
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-drop="">
+        <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
+        <div class="inner">
+          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 50l31-34 9-5-4 10-31 34M12 40l13 12M10 56l6-6M8 54l5 5"/></svg><p class="cap">weight behind a swing</p></div>
+          <div class="project-copy">
+            <h3 class="pname"><span class="nm">Rage of Berserker</span><span class="st ">playable prototype</span></h3>
+            <p class="desc">An original dark-fantasy combat experiment in Unity. A small arena tests sword combat and dodging; a separate cel-shading study explores an anime-inspired look.</p>
+            <p class="note">first make the fight readable. then make it hit.</p>
+
+          </div>
+        </div>
+      </article>
     </div>
+    <details class="shelf">
+      <summary>Also in the workshop: Gideon, ProseCast &amp; LocalForge / QForge</summary>
+      <dl>
+        <div><dt>Gideon</dt><dd>The self-hosted AI infrastructure behind the workshop: local models, memory, voice and automation on hardware at home.</dd></div>
+        <div><dt>ProseCast</dt><dd>Written stories into narrated audio. An ongoing exploration of prose, voices and listening.</dd></div>
+        <div><dt>LocalForge / QForge</dt><dd>Earlier explorations in AI-assisted electronics and control-system design. Still on the shelf for another pass.</dd></div>
+      </dl>
+    </details>
   </section>
 
   <section id="roots">
@@ -457,11 +540,11 @@
         <div class="side-band"><span>Admit one</span></div>
         <div class="body">
           <h3>The stage years</h3>
-          <p class="desc">Design, AV, visual arts — the first workshop. The eye it trained never clocked out.</p>
+          <p class="desc">Design, AV, visual arts, the first workshop. The eye it trained never clocked out.</p>
           <p class="go"><a href="https://tylerxkoontz.com" target="_blank" rel="noopener">stubs &amp; snapshots → tylerxkoontz.com</a></p>
         </div>
       </div>
-      <div class="hobbies" data-drop="">I collect hobbies the way other people collect mugs — every one is another doorway, another gap worth standing in. <span style="color:var(--ember)">if any of this resonates, the door’s open.</span></div>
+      <div class="hobbies" data-drop="">I collect hobbies the way other people collect mugs, every one is another doorway, another gap worth standing in. <span style="color:var(--ember)">if any of this resonates, the door’s open.</span></div>
     </div>
   </section>
 
@@ -470,7 +553,7 @@
       <span class="tape" style="top:-11px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(2.5deg);background:rgba(255,252,240,.55)"></span>
       <i class="ring" aria-hidden="true"></i>
       <h3>The tip jar</h3>
-      <p class="tj-hand">if something here made your day a bit better —</p>
+      <p class="tj-hand">if something here made your day a bit better…</p>
       <a class="tj-go" href="https://ko-fi.com/tylerxkoontz" target="_blank" rel="noopener">buy me a coffee on ko-fi&nbsp;☕</a>
       <p class="tj-note">every tip goes back into the bench: parts, coffee, compute.</p>
     </div>
