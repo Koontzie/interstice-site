@@ -376,6 +376,20 @@
     .doodle { width: 52px; }
     .doodle svg { width: 52px; height: 52px; }
   }
+
+  /* One representative LOMI Polaroid study, awaiting visual review. */
+  .ersta-card .inner { display: grid; grid-template-columns: minmax(0,1fr) 132px; gap: 16px; }
+  .ersta-card .project-copy { grid-column: 1; grid-row: 1; }
+  .polaroid { grid-column: 2; grid-row: 1; position: relative; margin: 6px -10px 0 0; padding: 8px 8px 14px; background: #fffaf0; box-shadow: 2px 4px 9px rgba(38,29,19,.3); transform: rotate(5deg); align-self: start; }
+  .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 50%; }
+  .polaroid figcaption { margin-top: 9px; text-align: center; font-family: var(--hand); font-size: 17px; line-height: 1.1; color: var(--ink); }
+  .polaroid figcaption span { font-size: 13px; color: var(--pencil); }
+  .photo-pin { position: absolute; z-index: 1; width: 12px; height: 12px; top: -5px; left: calc(50% - 6px); border-radius: 50%; background: radial-gradient(circle at 35% 30%,#df9b6c,#9b3c23 65%); box-shadow: 1px 2px 2px rgba(38,29,19,.4); }
+  @media (max-width: 360px) {
+    .ersta-card .inner { grid-template-columns: minmax(0,1fr); }
+    .polaroid { grid-column: 1; grid-row: 1; width: 160px; margin: 6px auto 18px; }
+    .ersta-card .project-copy { grid-column: 1; grid-row: 2; }
+  }
 </style>
 </head>
 <body>
@@ -439,10 +453,14 @@
           </div>
         </div>
       </article>
-      <article class="pcard" data-drop="">
+      <article class="pcard ersta-card" data-drop="">
         <span class="tape" aria-hidden="true" style="top:-11px;left:30px;width:64px;transform:rotate(-20deg)"></span>
         <div class="inner">
-          <div class="doodle" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="50" height="36" rx="9"/><path d="M18 27h5m18 0h5M23 38q9 7 18 0M24 49v6h16"/></svg><p class="cap">a character, present</p></div>
+          <figure class="polaroid">
+            <span class="photo-pin" aria-hidden="true"></span>
+            <img src="assets/lomi-ersta-screenshot-2026-11-03.jpg" alt="LOMI’s cream CRT face and little robot body in Ersta’s warm evening workshop." width="1390" height="862" loading="lazy">
+            <figcaption>LOMI, in the workshop<br><span>Ersta AI · screen capture</span></figcaption>
+          </figure>
           <div class="project-copy">
             <h3 class="pname"><span class="nm">Ersta AI</span><span class="st ">local prototype</span></h3>
             <p class="desc">A character workshop for voice, expression, personality and memory. The current desktop companion is LOMI, a little CRT face in an evening workshop.</p>
